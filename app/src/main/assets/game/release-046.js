@@ -70,7 +70,7 @@ function mythicalCopyCounts(){
   state.singles.forEach(x=>add(x,1));
   state.pairs.forEach(x=>add(x,2));
   (state.meta?.order?.packed||[]).filter(Boolean).forEach(x=>add(x,2));
-  (state.rebirthPacked||[]).filter(Boolean).forEach(x=>add(x,1));
+  (state.rebirthPacked||[]).filter(Boolean).forEach(x=>add(x,2));
   return counts;
 }
 function mythicalRebirthReady(){return mythicalCopyCounts().every(n=>n>=5);}
@@ -87,6 +87,7 @@ rebirthMenu=function(){
 doRebirth=function(){
   if(!mythicalRebirthReady())return;
   const meta=state.meta,was=boosted(),next=(state.stage+1)%18,mega=state.mega+(state.stage===17?1:0);
+  meta.departures=[];
   meta.jars=(Number.isSafeInteger(meta.jars)?meta.jars:0)+5;
   state={...fresh(),stage:next,mega,meta,tutorialStatus:state.tutorialStatus||'done',tutorialStep:state.tutorialStep};
   state.drawers.forEach(d=>{d.productionDuration=interval(d);d.due=Date.now()+d.productionDuration;});
@@ -238,7 +239,7 @@ function install046Styles(){
   if($('release-046-style'))return;
   const style=document.createElement('style');style.id='release-046-style';style.textContent=`
 #workshop{display:flex;flex-direction:column;gap:5px;min-height:0}
-#workshop>.layout{flex:1;min-height:0}
+#workshop>.layout{flex:1;min-height:0;height:auto!important}
 .merge-all-bar{display:flex;justify-content:center;align-items:center;flex:0 0 auto;padding:1px 0}
 #merge-all-button{width:min(100%,480px);min-height:40px;padding:7px 14px;border-radius:13px;background:linear-gradient(110deg,#5a347e,#8b4b9e 55%,#b45e8b);box-shadow:0 3px 0 #47285f,0 5px 12px #39234b33;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px}
 #merge-all-button small{color:#f8eaff;font-size:9px;font-weight:500}
