@@ -9,10 +9,17 @@ assert(doc.querySelector('#merge-all-button'),'single master Merge All control i
 const mergeStyles=doc.querySelector('#release-046-style').textContent;
 assert(mergeStyles.includes('position:absolute;right:10px;bottom:8px'),'Merge All is anchored at the bottom right');
 assert(mergeStyles.includes('width:64px;height:64px;min-height:64px')&&mergeStyles.includes('border-radius:50%'),'Merge All is a round floating control');
-assert(mergeStyles.includes('body.orders-open>header,body.orders-open>nav,body.orders-open>main>.hero{display:none!important}'),'Orders hides the persistent workshop header, status strip and navigation');
-assert(mergeStyles.includes('body.orders-open>main{width:100%;max-width:none;height:100dvh!important'),'Orders takes over the full viewport instead of sharing space with the workshop shell');
-assert(mergeStyles.includes('body.orders-open #orders.show{display:flex;flex:1 1 0;height:0;min-height:0'),'the Orders page fills the dedicated viewport');
+assert(mergeStyles.includes('body.destination-open>header,body.destination-open>nav,body.destination-open>main>.hero{display:none!important}'),'full-screen destinations hide the persistent workshop shell');
+assert(mergeStyles.includes('body.destination-open>main{width:100%;max-width:none;height:100dvh!important'),'full-screen destinations take over the viewport');
+assert(mergeStyles.includes('body.destination-open>main>.page.show{display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
 assert.equal(doc.querySelectorAll('.bulk-merge').length,2,'category-specific Merge All controls remain alongside the universal control');
+for(const [kind,primaryId,sellId] of [['singles','pairbtn','sellbtn'],['pairs','fusebtn','sellpairbtn']]){
+ const actions=doc.querySelector('#'+kind).parentElement.querySelector('.actions');
+ assert(actions.querySelector('.merge-actions')?.contains(doc.getElementById(primaryId)),'primary merge action is grouped separately');
+ assert(actions.querySelector('.merge-actions')?.contains(actions.querySelector('.bulk-merge')),'category Merge All is grouped with its matching merge action');
+ assert(actions.querySelector('.sell-actions')?.contains(doc.getElementById(sellId)),'selected sale/throw-away action is grouped separately');
+ assert(actions.querySelector('.sell-actions')?.contains(actions.querySelector('.bulk-sell')),'Sell All is grouped with the selected sale action');
+}
 assert(mergeStyles.includes('body.destination-open>header,body.destination-open>nav,body.destination-open>main>.hero{display:none!important}'),'full-screen destinations hide the workshop shell');
 assert(mergeStyles.includes('body.destination-open>main>.page.show{display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
 run(`state=fresh();ensureWorld();state.singleCap=45;state.pairCap=20;state.singles=[{id:'cat-a',stage:0,tier:0,color:0,pattern:0},{id:'cat-b',stage:0,tier:0,color:0,pattern:0}];state.pairs=[];render();`);
