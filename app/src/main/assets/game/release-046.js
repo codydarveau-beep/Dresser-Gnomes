@@ -232,12 +232,17 @@ const tickBefore046=tick;
 tick=function(){const moved=expireGnomeOffers();tickBefore046();if(moved)render();};
 const pageBefore046=page;
 page=function(id,button){
-  if(['orders','scrapbook','playground'].includes(id)&&tab===id){pageBefore046('workshop');return;}
+  if(['orders','scrapbook','playground'].includes(id)&&tab===id)id='workshop';
   pageBefore046(id,button);
+  document.body.classList.toggle('orders-open',id==='orders');
 };
 function install046Styles(){
   if($('release-046-style'))return;
   const style=document.createElement('style');style.id='release-046-style';style.textContent=`
+/* Orders is a separate full-screen destination, not a panel over the workshop shell. */
+body.orders-open>header,body.orders-open>nav,body.orders-open>main>.hero{display:none!important}
+body.orders-open>main{width:100%;max-width:none;height:100dvh!important;max-height:100dvh;margin:0;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));overflow:hidden;display:flex;flex-direction:column}
+body.orders-open #orders.show{display:flex;flex:1 1 0;height:0;min-height:0;max-height:none;min-width:0;width:100%;max-width:none;margin:0;padding:10px 4px 18px;box-sizing:border-box;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
 #workshop{position:relative;display:flex;flex-direction:column;gap:5px;min-height:0}
 #workshop>.layout{flex:1;min-height:0;height:auto!important}
 .merge-all-bar{position:absolute;right:10px;bottom:8px;z-index:30;display:flex;align-items:center;justify-content:center;padding:0}
