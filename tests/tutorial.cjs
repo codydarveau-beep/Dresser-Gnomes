@@ -27,3 +27,8 @@ const tutorialSource=fs.readFileSync(path.join(root,'tutorial.js'),'utf8');
 assert(tutorialSource.includes("e.target.closest('.professor-card')"));
 assert(tutorialSource.includes("if(orderCard||host?.querySelector('.professor-card'))position()"));
 assert(tutorialSource.includes("orderPage.style.paddingTop=(card.getBoundingClientRect().height+8)+'px'"));
+
+
+// Orders must not inherit the journal's vertical auto margins; it fills the available app page height.
+const orderCss=fs.readFileSync(path.join(root,'orders.css'),'utf8');
+assert(orderCss.includes('#orders{width:100%;min-height:0;margin:0 auto;align-self:stretch;}'),'orders page must fill its flex parent without vertical auto margins');
