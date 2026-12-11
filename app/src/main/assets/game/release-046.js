@@ -143,7 +143,15 @@ function masterMergeMarkup(){
 const installBulkButtonsBefore046=installBulkButtons;
 installBulkButtons=function(){
   installBulkButtonsBefore046();
-  for(const kind of ['singles','pairs']){const button=$(kind).parentElement.querySelector('.bulk-merge');if(button)button.onclick=()=>categoryMergeAll(kind);}
+  for(const kind of ['singles','pairs']){
+    const actions=$(kind).parentElement.querySelector('.actions');
+    if(!actions.querySelector('.bulk-merge')){const button=document.createElement('button');button.className='bulk-merge';button.textContent='Merge all';button.setAttribute('aria-label','Merge all '+(kind==='singles'?'loose items':'pairs or finished pieces'));actions.appendChild(button);}
+    if(!actions.querySelector('.bulk-sell')){const button=document.createElement('button');button.className='bulk-sell sell';button.textContent='Sell all';button.setAttribute('aria-label','Sell all '+(kind==='singles'?'loose items':'pairs or finished pieces'));actions.appendChild(button);}
+    const mergeButton=actions.querySelector('.bulk-merge'),sellButton=actions.querySelector('.bulk-sell');
+    mergeButton.onclick=()=>categoryMergeAll(kind);sellButton.onclick=()=>confirmSellAll(kind);sellButton.disabled=!state[kind].length;
+    const primary=actions.querySelector(kind==='singles'?'#pairbtn':'#fusebtn'),selectedSell=actions.querySelector(kind==='singles'?'#sellbtn':'#sellpairbtn');
+    if(primary&&selectedSell){let mergeGroup=actions.querySelector('.merge-actions'),sellGroup=actions.querySelector('.sell-actions');if(!mergeGroup){mergeGroup=document.createElement('div');mergeGroup.className='action-group merge-actions';sellGroup=document.createElement('div');sellGroup.className='action-group sell-actions';actions.append(mergeGroup,sellGroup);}mergeGroup.append(primary,mergeButton);sellGroup.append(selectedSell,sellButton);}
+  }
   masterMergeMarkup();
 };
 function tagInventorySlots(){
