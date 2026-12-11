@@ -1,3 +1,3 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="Dresser Gnomes 0.4.6 Test" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application android:label="Dresser Gnomes 0.4.6 Test" tools:replace="android:label" />
 </manifest>
