@@ -55,7 +55,7 @@ const oldStorage=upgradeDresser;upgradeDresser=function(k){const n=state.singleC
 const oldDelivery=deliverOrder;deliverOrder=function(...args){const n=state.meta.ordersCompleted;const result=oldDelivery(...args);if(state.meta.ordersCompleted>n)success('order');return result;};
 const oldTick=tick;tick=function(){if(!active())return oldTick();};
 const oldSettings=settingsSheet;settingsSheet=function(){return '<section class="professor-settings"><h3>A lesson with Professor Bramble</h3><p>Practise the basics with sample items. Your real progress stays safe.</p><button onclick="ProfessorTour.start()">Replay tutorial</button></section>'+oldSettings();};
-const oldRender=render;render=function(){oldRender();if(active()){check();if(host?.querySelector('.professor-card'))position();}if(state.tutorialStatus==='new'&&!active())setTimeout(()=>{if(state.tutorialStatus==='new'&&!active())start();},0);};
+const oldRender=render;render=function(){oldRender();if(active()){check();if(orderCard||host?.querySelector('.professor-card'))position();}if(state.tutorialStatus==='new'&&!active())setTimeout(()=>{if(state.tutorialStatus==='new'&&!active())start();},0);};
 if(state.tutorialStatus==='new'||state.tutorialStatus==='active')setTimeout(()=>start(state.tutorialStatus==='active'),0);
 return {start,next,back,stop,active,saveState};
 })();
