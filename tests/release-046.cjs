@@ -12,7 +12,13 @@ assert(mergeStyles.includes('width:64px;height:64px;min-height:64px')&&mergeStyl
 assert(mergeStyles.includes('body.orders-open>header,body.orders-open>nav,body.orders-open>main>.hero{display:none!important}'),'Orders hides the persistent workshop header, status strip and navigation');
 assert(mergeStyles.includes('body.orders-open>main{width:100%;max-width:none;height:100dvh!important'),'Orders takes over the full viewport instead of sharing space with the workshop shell');
 assert(mergeStyles.includes('body.orders-open #orders.show{display:flex;flex:1 1 0;height:0;min-height:0'),'the Orders page fills the dedicated viewport');
-assert.equal(doc.querySelectorAll('.bulk-merge').length,0,'separate bulk merge buttons are removed');
+assert.equal(doc.querySelectorAll('.bulk-merge').length,2,'category-specific Merge All controls remain alongside the universal control');
+assert(mergeStyles.includes('body.destination-open>header,body.destination-open>nav,body.destination-open>main>.hero{display:none!important}'),'full-screen destinations hide the workshop shell');
+assert(mergeStyles.includes('body.destination-open>main>.page.show{display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
+run(`state=fresh();ensureWorld();state.singleCap=45;state.pairCap=20;state.singles=[{id:'cat-a',stage:0,tier:0,color:0,pattern:0},{id:'cat-b',stage:0,tier:0,color:0,pattern:0}];state.pairs=[];render();`);
+doc.querySelector('#singles .bulk-merge').click();assert.equal(run('state.singles.length'),0,'loose-item Merge All only pairs loose items');assert.equal(run('state.pairs.length'),1);
+run(`state.pairs=[{id:'cat-p1',stage:0,tier:1,color:1,pattern:0},{id:'cat-p2',stage:0,tier:1,color:1,pattern:0}];state.singles=[];render();`);
+doc.querySelector('#pairs .bulk-merge').click();assert.equal(run('state.pairs.length'),0,'pair Merge All only upgrades finished pairs');assert.equal(run('state.singles.length'),1);
 run(`state=fresh();ensureWorld();state.singleCap=45;state.pairCap=20;
 state.singles=[{id:'loose-a',stage:0,tier:0,color:0,pattern:0},{id:'loose-b',stage:0,tier:0,color:0,pattern:0}];
 state.pairs=[{id:'pair-a',stage:0,tier:1,color:1,pattern:0},{id:'pair-b',stage:0,tier:1,color:1,pattern:0}];render();`);
@@ -57,8 +63,9 @@ assert.equal(run("collectDeparting(window.__departureId)"),true);
 assert.equal(run('state.meta.departures.length'),0);
 assert.equal(run('state.singles.length'),1);
 
-run("page('orders');");assert.equal(run('tab'),'orders');assert(doc.body.classList.contains('orders-open'),'Orders navigation activates its dedicated full-screen mode');assert(!doc.querySelector('#workshop').classList.contains('show'),'the workshop is hidden while Orders is open');run("page('orders');");assert.equal(run('tab'),'workshop');assert(!doc.body.classList.contains('orders-open'),'returning to the workshop restores the normal app shell');
-run("page('scrapbook');");assert.equal(run('tab'),'scrapbook');run("page('scrapbook');");assert.equal(run('tab'),'workshop');
+run("page('orders');");assert.equal(run('tab'),'orders');assert(doc.body.classList.contains('destination-open'),'Orders navigation activates its dedicated full-screen mode');assert(!doc.querySelector('#workshop').classList.contains('show'),'the workshop is hidden while Orders is open');run("page('orders');");assert.equal(run('tab'),'workshop');assert(!doc.body.classList.contains('destination-open'),'returning to the workshop restores the normal app shell');
+run("page('scrapbook');");assert.equal(run('tab'),'scrapbook');assert(doc.body.classList.contains('destination-open'),'Gnomedex also opens in full-screen mode');run("page('scrapbook');");assert.equal(run('tab'),'workshop');
+run("page('playground');");assert.equal(run('tab'),'playground');assert(doc.body.classList.contains('destination-open'),'Gnome Playground opens in full-screen mode');run("page('playground');");assert.equal(run('tab'),'workshop');
 run("openGameSheet('rebirth');");assert.equal(run('activeSheet'),'rebirth');run("openGameSheet('rebirth');");assert.equal(run('activeSheet'),null);
 assert.equal(errors.length,0,errors.map(e=>e?.stack).join('\\n'));
 console.log('PASS: master merge across both inventories, drag reorder, purple items/orders, five Mythical designs and rebirth threshold, five-second gnome departure queue, and repeat-to-close navigation.');
