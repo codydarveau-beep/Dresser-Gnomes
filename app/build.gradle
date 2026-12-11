@@ -31,7 +31,7 @@ android {
         buildConfigField 'String', 'ADMOB_INTERSTITIAL_ID', '"' + (project.findProperty('ADMOB_INTERSTITIAL_ID') ?: '') + '"'
     }
     buildTypes {
-        debug { buildConfigField "boolean", "SHOP_TEST_MODE", "true"; signingConfig signingConfigs.testing }
+        debug { applicationIdSuffix ".test046"; buildConfigField "boolean", "SHOP_TEST_MODE", "true"; signingConfig signingConfigs.testing }
         release { buildConfigField "boolean", "SHOP_TEST_MODE", "false"; minifyEnabled false; signingConfig signingConfigs.testing }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
