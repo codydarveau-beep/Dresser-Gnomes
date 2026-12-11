@@ -23,5 +23,6 @@ run('ProfessorTour.start();ProfessorTour.next();save()');const resume=JSON.parse
 b=boot(resume);await new Promise(r=>setTimeout(r,30));assert(b.run('ProfessorTour.active()'));assert(b.w.document.querySelector('.professor-next').disabled);b.run('ProfessorTour.stop()');assert.equal(b.run('state.singles.length'),4);assert.equal(b.run('state.coins'),100);b.dom.window.close();delete resume.tutorialStatus;b=boot(resume);await new Promise(r=>setTimeout(r,30));assert(!b.run('ProfessorTour.active()'));b.dom.window.close();console.log('PASS: action gates, wrong selection rejected, UI collect/merge/combine/sell/upgrades/order, unrelated controls blocked, saved progress protected, completion/skip/resume restore original progress.');})().catch(e=>{console.error(e);process.exit(1)});
 
 // Order lesson card must be placed in normal order-page flow, not floated over inventory.
-assert(js.includes("orderPage.insertBefore(card,orderPage.firstChild)"));
-assert(js.includes("e.target.closest('.professor-card')"));
+const tutorialSource=fs.readFileSync(path.join(root,'tutorial.js'),'utf8');
+assert(tutorialSource.includes("orderPage.insertBefore(card,orderPage.firstChild)"));
+assert(tutorialSource.includes("e.target.closest('.professor-card')"));
