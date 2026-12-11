@@ -25,7 +25,7 @@ pointer('pointerdown',first,10,10);pointer('pointermove',first,35,10);pointer('p
 assert.equal(run('state.singles[0].id'),'drag-b','dragging onto a slot reorders the array');
 assert.equal(run('state.singles[1].id'),'drag-a');
 
-run(`const savedRandom=Math.random;Math.random=()=>0.999;const purple=item(1);const purpleOrder=(state.drawers[0].quality=35,newOrder());Math.random=savedRandom;window.__purpleCheck={item:purple,order:purpleOrder};`);
+run(`const savedRandom=Math.random;Math.random=()=>0.999;const purple=item(1);const purpleOrder=(state.drawers[0].quality=35,newOrder());state.meta.order=purpleOrder;Math.random=savedRandom;window.__purpleCheck={item:purple,order:purpleOrder};`);
 assert.equal(run('window.__purpleCheck.item.color'),4,'purple can be generated');
 assert.equal(run('window.__purpleCheck.order.color'),4,'purple orders can be generated');
 assert.equal(run("orderColour.call(null)"),'purple');
