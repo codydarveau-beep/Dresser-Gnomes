@@ -276,3 +276,4 @@ install046Styles();
 ensureWorld();
 for(const x of [...state.singles,...state.pairs,...(state.meta.order?.packed||[]).filter(Boolean),...(state.meta.prizes||[])])if(x?.tier===5){x.pattern=stableDesign(x.id);archiveItem(x);}
 render();
+installBulkButtons();
