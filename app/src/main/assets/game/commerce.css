@@ -29,3 +29,10 @@ body>.workshop-nav{position:relative;inset:auto;height:100%;min-height:0;display
 .toast{bottom:calc(var(--nav-height) + var(--safe-bottom) + 9px)}
 @media(max-height:700px){body{grid-template-rows:37px minmax(0,1fr) calc(var(--nav-height) + var(--safe-bottom))}.layout{grid-template-rows:minmax(0,1fr) calc(104px + var(--loose-rows)*24px) 72px}}
 @media(prefers-reduced-motion:reduce){.workshop-nav button{transition:none}}
+
+/* Keep each operation beside its matching bulk action: merge with merge, sell with sell. */
+.inventory .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.inventory .actions .action-group{display:flex;flex-direction:column;gap:4px;min-width:0}
+.inventory .actions .action-group button{width:100%;min-width:0;flex:1 1 0}
+.inventory:has(#pairs) .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.inventory:has(#pairs) .actions .action-group{display:flex;flex-direction:column}
