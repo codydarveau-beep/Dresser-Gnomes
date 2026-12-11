@@ -31,4 +31,5 @@ assert(tutorialSource.includes("orderPage.style.paddingTop=(card.getBoundingClie
 
 // Orders must not inherit the journal's vertical auto margins; it fills the available app page height.
 const orderCss=fs.readFileSync(path.join(root,'orders.css'),'utf8');
-assert(orderCss.includes('#orders{width:100%;min-height:0;margin:0 auto;align-self:stretch;}'),'orders page must fill its flex parent without vertical auto margins');
+assert(orderCss.includes('#orders{width:100%;max-width:none;min-height:0;margin:0;align-self:stretch;box-sizing:border-box;}'),'orders page must use the full available width without journal auto margins');
+assert(orderCss.includes('#orders.show{display:block;flex:1 1 0px;height:0;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;}'),'active orders page must claim the remaining app height and scroll its content instead of shrinking');
