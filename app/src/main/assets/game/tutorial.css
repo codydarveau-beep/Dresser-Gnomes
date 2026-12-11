@@ -4,3 +4,12 @@
 
 /* Short, fully visible lesson cards. No internal scroll container. */
 .professor-card{padding:10px 12px;max-height:none;overflow:visible;border-radius:16px}.professor-heading{gap:8px}.professor-portrait{width:48px;min-width:48px;height:60px}.professor-card h2{font-size:19px;line-height:1.06;margin:3px 0}.professor-heading small{font-size:8px;letter-spacing:.3px}.professor-card p{font-size:12px;line-height:1.35;margin:7px 0 8px}.professor-task{font-size:10px;margin:5px 0 7px}.professor-controls button{min-height:34px;padding:7px 10px;font-size:11px}.professor-card.professor-compact{padding:8px 10px}.professor-compact .professor-portrait{height:44px;width:35px;min-width:35px}.professor-compact h2{font-size:17px}.professor-compact p{margin:5px 0;font-size:12px;line-height:1.25}.professor-compact .professor-task{margin:4px 0}.professor-compact .professor-controls button{min-height:32px;padding:6px 9px}
+
+/* Keep lesson copy visually separate without intercepting taps on the practice screen. */
+.professor-card{pointer-events:none}.professor-controls{pointer-events:auto}
+.professor-card.professor-order{max-width:390px;padding:7px 10px;background:#fff9e9ed;box-shadow:0 4px 16px #30203935}
+.professor-order .professor-portrait{width:34px;min-width:34px;height:42px}
+.professor-order h2{font-size:16px;line-height:1.05;margin:2px 0}
+.professor-order .professor-instruction{font-size:10px;line-height:1.2;margin:3px 0 4px}
+.professor-order .professor-task{display:none}
+.professor-order .professor-controls button{min-height:29px;padding:5px 8px;font-size:10px}
