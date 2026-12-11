@@ -143,7 +143,7 @@ function masterMergeMarkup(){
 const installBulkButtonsBefore046=installBulkButtons;
 installBulkButtons=function(){
   installBulkButtonsBefore046();
-  document.querySelectorAll('#singles .bulk-merge,#pairs .bulk-merge').forEach(button=>{const kind=button.closest('#singles')?'singles':'pairs';button.onclick=()=>categoryMergeAll(kind);});
+  for(const kind of ['singles','pairs']){const button=$(kind).parentElement.querySelector('.bulk-merge');if(button)button.onclick=()=>categoryMergeAll(kind);}
   masterMergeMarkup();
 };
 function tagInventorySlots(){
