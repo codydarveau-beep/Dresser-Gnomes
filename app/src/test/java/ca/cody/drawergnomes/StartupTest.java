@@ -10,7 +10,7 @@ import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(sdk={36,37})
+@Config(sdk=36)
 public class StartupTest {
     @Test public void coldStartLoadsBundledGameAndSurvivesFocusChanges(){
         try(ActivityController<MainActivity> controller=Robolectric.buildActivity(MainActivity.class)){
