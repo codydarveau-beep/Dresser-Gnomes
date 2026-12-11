@@ -50,7 +50,7 @@ body[data-chapter]{--wall:#d8f0e5;--floor:#e6c79d;--trim:#8c668d;background:line
 
 
 /* Pair art must fit the narrow three-column phone tray; never overflow adjacent slots. */
-#pairs{gap:4px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
+#pairs{gap:4px!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;grid-auto-rows:minmax(0,1fr)!important}
 #pairs .slot{min-width:0;min-height:0;overflow:hidden}
 #pairs .slot .pair-art{width:34px;height:36px;max-width:100%;max-height:100%;flex:0 1 auto}
 #pairs .slot .pair-art>.pair-back,#pairs .slot .pair-art>.pair-front{max-width:100%}
