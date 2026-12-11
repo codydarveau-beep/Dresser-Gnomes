@@ -49,11 +49,11 @@ jobs:
           keytool -genkeypair -v \
             -keystore signing/drawer-gnomes-testing.jks \
             -storepass test-store-password \
-            -keypass test-key-password \
+            -keypass test-store-password \
             -alias drawer-gnomes-testing \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Dresser Gnomes QA, OU=Testing, O=Local Build, C=CA"
-          printf 'storePassword=test-store-password\nkeyPassword=test-key-password\n' > signing/testing.properties
+          printf 'storePassword=test-store-password\nkeyPassword=test-store-password\n' > signing/testing.properties
 
       - name: Build Android debug APK and native tests
         run: |
