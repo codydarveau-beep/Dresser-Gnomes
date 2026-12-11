@@ -26,3 +26,4 @@ b=boot(resume);await new Promise(r=>setTimeout(r,30));assert(b.run('ProfessorTou
 const tutorialSource=fs.readFileSync(path.join(root,'tutorial.js'),'utf8');
 assert(tutorialSource.includes("orderPage.insertBefore(card,orderPage.firstChild)"));
 assert(tutorialSource.includes("e.target.closest('.professor-card')"));
+assert(tutorialSource.includes("if(orderCard||host?.querySelector('.professor-card'))position()"));
