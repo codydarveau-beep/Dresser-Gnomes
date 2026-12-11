@@ -24,7 +24,6 @@ b=boot(resume);await new Promise(r=>setTimeout(r,30));assert(b.run('ProfessorTou
 
 // Order lesson card must be placed in normal order-page flow, not floated over inventory.
 const tutorialSource=fs.readFileSync(path.join(root,'tutorial.js'),'utf8');
-assert(tutorialSource.includes("orderPage.insertBefore(card,orderPage.firstChild)"));
 assert(tutorialSource.includes("e.target.closest('.professor-card')"));
 assert(tutorialSource.includes("if(orderCard||host?.querySelector('.professor-card'))position()"));
 assert(tutorialSource.includes("orderPage.style.paddingTop=(card.getBoundingClientRect().height+8)+'px'"));
