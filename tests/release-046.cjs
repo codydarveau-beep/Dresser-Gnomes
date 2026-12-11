@@ -6,6 +6,9 @@ for(const m of html.matchAll(/<script src="([^"]+)"/g))vm.runInContext(fs.readFi
 const run=s=>vm.runInContext(s,dom.getInternalVMContext());
 run('ProfessorTour.stop()');
 assert(doc.querySelector('#merge-all-button'),'single master Merge All control is installed');
+const mergeStyles=doc.querySelector('#release-046-style').textContent;
+assert(mergeStyles.includes('position:absolute;right:10px;bottom:8px'),'Merge All is anchored at the bottom right');
+assert(mergeStyles.includes('width:64px;height:64px;min-height:64px')&&mergeStyles.includes('border-radius:50%'),'Merge All is a round floating control');
 assert.equal(doc.querySelectorAll('.bulk-merge').length,0,'separate bulk merge buttons are removed');
 run(`state=fresh();ensureWorld();state.singleCap=45;state.pairCap=20;
 state.singles=[{id:'loose-a',stage:0,tier:0,color:0,pattern:0},{id:'loose-b',stage:0,tier:0,color:0,pattern:0}];
