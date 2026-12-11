@@ -23,7 +23,7 @@ for(const [kind,primaryId,sellId] of [['singles','pairbtn','sellbtn'],['pairs','
  assert(actions.querySelector('.sell-actions')?.contains(actions.querySelector('.bulk-sell')),'Sell All is grouped with the selected sale action');
 }
 assert(mergeStyles.includes('body.destination-open>header,body.destination-open>nav,body.destination-open>main>.hero{display:none!important}'),'full-screen destinations hide the workshop shell');
-assert(mergeStyles.includes('body.destination-open>main>.page.show{display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
+assert(mergeStyles.includes('body.destination-open>main>.page.show:not(#workshop){display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
 run(`state=fresh();ensureWorld();state.singleCap=45;state.pairCap=20;state.singles=[{id:'cat-a',stage:0,tier:0,color:0,pattern:0},{id:'cat-b',stage:0,tier:0,color:0,pattern:0}];state.pairs=[];render();`);
 doc.querySelector('#singles').parentElement.querySelector('.bulk-merge').click();assert.equal(run('state.singles.length'),0,'loose-item Merge All only pairs loose items');assert.equal(run('state.pairs.length'),1);
 run(`state.pairs=[{id:'cat-p1',stage:0,tier:1,color:1,pattern:0},{id:'cat-p2',stage:0,tier:1,color:1,pattern:0}];state.singles=[];render();`);
