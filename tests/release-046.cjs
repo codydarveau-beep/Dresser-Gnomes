@@ -11,7 +11,7 @@ assert(mergeStyles.includes('position:absolute;right:10px;bottom:8px'),'Merge Al
 assert(mergeStyles.includes('width:64px;height:64px;min-height:64px')&&mergeStyles.includes('border-radius:50%'),'Merge All is a round floating control');
 assert(mergeStyles.includes('body.destination-open>header,body.destination-open>nav,body.destination-open>main>.hero{display:none!important}'),'full-screen destinations hide the persistent workshop shell');
 assert(mergeStyles.includes('body.destination-open>main{width:100%;max-width:none;height:100dvh!important'),'full-screen destinations take over the viewport');
-assert(mergeStyles.includes('body.destination-open>main>.page.show{display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
+assert(mergeStyles.includes('body.destination-open>main>.page.show:not(#workshop){display:flex;flex:1 1 0;height:0;min-height:0'),'Orders and Gnome pages fill the dedicated viewport');
 assert(mergeStyles.includes('body.destination-open>main>#workshop{display:none!important}'),'the ID-specific workshop display rule cannot keep the workshop visible over a destination');
 assert(mergeStyles.includes('body.destination-open>main>.page.show:not(#workshop){display:flex;flex:1 1 0'),'only a non-workshop destination fills the viewport');
 assert.equal(doc.querySelectorAll('.bulk-merge').length,2,'category-specific Merge All controls remain alongside the universal control');
