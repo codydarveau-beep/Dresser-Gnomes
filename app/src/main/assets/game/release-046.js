@@ -52,7 +52,7 @@ const ensureWorldBefore046=ensureWorld;
 ensureWorld=function(){
   ensureWorldBefore046();
   if(!Array.isArray(state.meta.departures))state.meta.departures=[];
-  state.meta.departures=state.meta.departures.filter(x=>x&&typeof x.uid==='string'&&x.offer&&validArchived(x.offer)&&Number.isInteger(x.gnomeId)&&x.gnomeId>=0&&x.gnomeId<405&&Number.isFinite(x.expiresAt)&&x.expiresAt>Date.now()).slice(-12);
+  state.meta.departures=state.meta.departures.filter(x=>x&&typeof x.uid==='string'&&x.offer&&validArchived(x.offer)&&Number.isInteger(x.gnomeId)&&x.gnomeId>=0&&x.gnomeId<405&&Number.isFinite(x.expiresAt)).slice(-12);
   for(const x of [...state.singles,...state.pairs,...(state.meta.order?.packed||[]).filter(Boolean),...(state.meta.prizes||[])])if(x&&x.tier===5){x.pattern=Number.isInteger(x.pattern)&&x.pattern>=0&&x.pattern<5?x.pattern:stableDesign(x.id);archiveItem(x);}
 };
 function stableDesign(id){let h=0;for(const ch of String(id||''))h=(h*31+ch.charCodeAt(0))>>>0;return h%5;}
@@ -206,8 +206,8 @@ function updateDepartureCountdown(){
   }
 }
 function expireGnomeOffers(now=Date.now()){
-  ensureWorld();let changed=false;
-  state.meta.departures=state.meta.departures.filter(x=>x.expiresAt>now);
+  ensureWorld();const before=state.meta.departures.length;
+  state.meta.departures=state.meta.departures.filter(x=>x.expiresAt>now);let changed=state.meta.departures.length!==before;
   for(const d of state.drawers){
     if(!d.offer||d.offer.kind==='sewing'||heldDrawer(d)||now<d.offerExpiresAt)continue;
     state.meta.departures.push({uid:d.offer.id,offer:{...d.offer},gnomeId:d.gnomeId,expiresAt:now+5000});
