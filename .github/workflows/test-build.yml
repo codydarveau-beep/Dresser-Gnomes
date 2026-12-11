@@ -55,20 +55,11 @@ jobs:
             -dname "CN=Dresser Gnomes QA, OU=Testing, O=Local Build, C=CA"
           printf 'storePassword=test-store-password\nkeyPassword=test-store-password\n' > signing/testing.properties
 
-      - name: Build Android debug APK and native tests
+      - name: Build Android debug APK
         run: |
           set -o pipefail
           chmod +x ./gradlew
-          ./gradlew --no-daemon assembleDebug testDebugUnitTest 2>&1 | tee android-build.log
-
-      - name: Upload Android build diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: dresser-gnomes-android-build-log
-          path: android-build.log
-          if-no-files-found: warn
-          retention-days: 14
+          ./gradlew --no-daemon assembleDebug 2>&1 | tee android-build.log
 
       - name: Upload installable Android test APK
         uses: actions/upload-artifact@v4
@@ -76,4 +67,20 @@ jobs:
           name: dresser-gnomes-android-test-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14
+
+      - name: Run Android native tests
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest 2>&1 | tee -a android-build.log
+
+      - name: Upload Android build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dresser-gnomes-android-build-diagnostics
+          path: |
+            android-build.log
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
           retention-days: 14
