@@ -1,6 +1,6 @@
 const {JSDOM}=require('jsdom'),fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
 const root=path.join(__dirname,'../app/src/main/assets/game'),html=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const dom=new JSDOM(html.replace(/<script[^>]*src="[^"]+"[^>]*><\\/script>/g,''),{url:'https://game.test',runScripts:'dangerously',pretendToBeVisual:true});
+const dom=new JSDOM(html.replace(/<script[^>]*src="[^"]+"[^>]*><\/script>/g,''),{url:'https://game.test',runScripts:'dangerously',pretendToBeVisual:true});
 const w=dom.window,doc=w.document,errors=[];w.addEventListener('error',e=>errors.push(e.error));w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};w.scrollTo=()=>{};
 for(const m of html.matchAll(/<script src="([^"]+)"/g))vm.runInContext(fs.readFileSync(path.join(root,m[1]),'utf8'),dom.getInternalVMContext(),{filename:m[1]});
 const run=s=>vm.runInContext(s,dom.getInternalVMContext());
