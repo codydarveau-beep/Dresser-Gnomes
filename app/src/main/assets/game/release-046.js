@@ -136,7 +136,7 @@ mergeAll=function(){
 function masterMergeMarkup(){
   const host=$('workshop');if(!host)return;
   let bar=$('merge-all-bar');
-  if(!bar){bar=document.createElement('div');bar.id='merge-all-bar';bar.className='merge-all-bar';bar.innerHTML='<button id="merge-all-button" type="button"><span aria-hidden="true">✦</span> Merge All <small>Pair loose items and upgrade matching pairs</small></button>';host.insertBefore(bar,host.querySelector('.layout')||host.firstChild);$('merge-all-button').addEventListener('click',()=>mergeAll());}
+  if(!bar){bar=document.createElement('div');bar.id='merge-all-bar';bar.className='merge-all-bar';bar.innerHTML='<button id="merge-all-button" type="button"><span aria-hidden="true">✦</span> Merge All <small>Pair loose items and upgrade matching pairs</small></button>';host.appendChild(bar);$('merge-all-button').addEventListener('click',()=>mergeAll());}
   const button=$('merge-all-button');if(button)button.disabled=!canMergeAnything();
 }
 const installBulkButtonsBefore046=installBulkButtons;
@@ -238,12 +238,15 @@ page=function(id,button){
 function install046Styles(){
   if($('release-046-style'))return;
   const style=document.createElement('style');style.id='release-046-style';style.textContent=`
-#workshop{display:flex;flex-direction:column;gap:5px;min-height:0}
+#workshop{position:relative;display:flex;flex-direction:column;gap:5px;min-height:0}
 #workshop>.layout{flex:1;min-height:0;height:auto!important}
-.merge-all-bar{display:flex;justify-content:center;align-items:center;flex:0 0 auto;padding:1px 0}
-#merge-all-button{width:min(100%,480px);min-height:40px;padding:7px 14px;border-radius:13px;background:linear-gradient(110deg,#5a347e,#8b4b9e 55%,#b45e8b);box-shadow:0 3px 0 #47285f,0 5px 12px #39234b33;display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px}
-#merge-all-button small{color:#f8eaff;font-size:9px;font-weight:500}
-#merge-all-button:disabled{filter:grayscale(.65);opacity:.48}
+.merge-all-bar{position:absolute;right:10px;bottom:8px;z-index:30;display:flex;align-items:center;justify-content:center;padding:0}
+#merge-all-button{width:64px;height:64px;min-height:64px;padding:4px;border-radius:50%;background:linear-gradient(145deg,#68439a,#a34d9b 65%,#c46d91);box-shadow:0 3px 0 #47285f,0 5px 12px #39234b55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:11px;line-height:1.05}
+#merge-all-button>span{font-size:23px;line-height:25px}
+#merge-all-button small{display:none}
+#merge-all-button:disabled{filter:grayscale(.65);opacity:.55}
+.quest .relics{padding-right:68px}
+@media(max-width:380px){#merge-all-button{width:58px;height:58px;min-height:58px;font-size:10px}.merge-all-bar{right:7px;bottom:6px}.quest .relics{padding-right:62px}}
 .inventory .slot{touch-action:none;cursor:grab}
 .inventory .slot:active{cursor:grabbing}
 .inventory-drop-target{outline:3px solid #f3b94c!important;outline-offset:1px;transform:scale(1.04);z-index:3}
