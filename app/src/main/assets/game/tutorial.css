@@ -13,3 +13,8 @@
 .professor-order .professor-instruction{font-size:10px;line-height:1.2;margin:3px 0 4px}
 .professor-order .professor-task{display:none}
 .professor-order .professor-controls button{min-height:29px;padding:5px 8px;font-size:10px}
+
+/* Order lesson lives in document flow so it never covers the pairs or order controls. */
+#orders>.professor-card.professor-order{position:relative;inset:auto;width:auto;max-width:none;margin:0 0 8px;padding:7px 10px;pointer-events:auto;z-index:1}
+#orders>.professor-card.professor-order .professor-heading{gap:8px}
+#orders>.professor-card.professor-order .professor-controls{pointer-events:auto}
