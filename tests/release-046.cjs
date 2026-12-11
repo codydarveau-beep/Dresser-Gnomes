@@ -9,6 +9,9 @@ assert(doc.querySelector('#merge-all-button'),'single master Merge All control i
 const mergeStyles=doc.querySelector('#release-046-style').textContent;
 assert(mergeStyles.includes('position:absolute;right:10px;bottom:8px'),'Merge All is anchored at the bottom right');
 assert(mergeStyles.includes('width:64px;height:64px;min-height:64px')&&mergeStyles.includes('border-radius:50%'),'Merge All is a round floating control');
+assert(mergeStyles.includes('body.orders-open>header,body.orders-open>nav,body.orders-open>main>.hero{display:none!important}'),'Orders hides the persistent workshop header, status strip and navigation');
+assert(mergeStyles.includes('body.orders-open>main{width:100%;max-width:none;height:100dvh!important'),'Orders takes over the full viewport instead of sharing space with the workshop shell');
+assert(mergeStyles.includes('body.orders-open #orders.show{display:flex;flex:1 1 0;height:0;min-height:0'),'the Orders page fills the dedicated viewport');
 assert.equal(doc.querySelectorAll('.bulk-merge').length,0,'separate bulk merge buttons are removed');
 run(`state=fresh();ensureWorld();state.singleCap=45;state.pairCap=20;
 state.singles=[{id:'loose-a',stage:0,tier:0,color:0,pattern:0},{id:'loose-b',stage:0,tier:0,color:0,pattern:0}];
@@ -54,7 +57,7 @@ assert.equal(run("collectDeparting(window.__departureId)"),true);
 assert.equal(run('state.meta.departures.length'),0);
 assert.equal(run('state.singles.length'),1);
 
-run("page('orders');");assert.equal(run('tab'),'orders');run("page('orders');");assert.equal(run('tab'),'workshop');
+run("page('orders');");assert.equal(run('tab'),'orders');assert(doc.body.classList.contains('orders-open'),'Orders navigation activates its dedicated full-screen mode');assert(!doc.querySelector('#workshop').classList.contains('show'),'the workshop is hidden while Orders is open');run("page('orders');");assert.equal(run('tab'),'workshop');assert(!doc.body.classList.contains('orders-open'),'returning to the workshop restores the normal app shell');
 run("page('scrapbook');");assert.equal(run('tab'),'scrapbook');run("page('scrapbook');");assert.equal(run('tab'),'workshop');
 run("openGameSheet('rebirth');");assert.equal(run('activeSheet'),'rebirth');run("openGameSheet('rebirth');");assert.equal(run('activeSheet'),null);
 assert.equal(errors.length,0,errors.map(e=>e?.stack).join('\\n'));
