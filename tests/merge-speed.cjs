@@ -1,0 +1,21 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const path=require('path'),assets=path.join(__dirname,'../app/src/main/assets/game');let random=0,now=1000000;const math=Object.create(Math);math.random=()=>random;
+const el={close(){},style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},setAttribute(){},querySelector(){return el},querySelectorAll(){return []}};
+const c={console,Math:math,Date:class extends Date{static now(){return now}},crypto:require('crypto').webcrypto,localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(){},getElementById:()=>el,querySelector:()=>el,querySelectorAll:()=>[]},setTimeout(){},clearTimeout(){},WorkshopStore:{ids:{},has:()=>false},receiveWorkshopStore(){},window:null};c.window=c;vm.createContext(c);const run=s=>vm.runInContext(s,c),read=n=>fs.readFileSync(path.join(assets,n),'utf8');
+const game=read('game.js');run(game.split("fabricText(document.querySelector('h1'),true);")[0]);run(game.slice(game.indexOf('function promotePair(')));run('render=()=>{};sound=()=>{};notify=()=>{};validArchived=()=>true;ensureWorld=()=>{state.meta??={};};protectFinalDesign=()=>{};settingsSheet=()=>"";let activeSheet=null;');
+const co=read('commerce.js');run(co.slice(co.indexOf('function mergeAll(kind)'),co.indexOf('let sellSnapshot')));const ex=read('expansion.js');run(ex.slice(0,ex.indexOf('// Build the fixed screen once.')));run('render=()=>{};state=fresh();migrateRules();');
+for(let tier=0;tier<6;tier++)for(let color=0;color<(tier?4:2);color++)for(const bulk of [false,true]){random=.99;run(`state=fresh();state.pairs=[{id:'a',tier:${tier},color:${color},pattern:0},{id:'b',tier:${tier},color:${color},pattern:0}];state.singles=[];selected.pairs=['a','b'];${bulk?"mergeAll('pairs')":"fuseItems()"};`);const made=run('state.singles[0]');assert.equal(made.tier,tier+1);assert.equal(made.color,tier===0||tier===5?3:color);if(tier===5)assert.equal(made.pattern,4);}
+random=0;assert.equal(run('promotePair({tier:0,color:1}).color'),0);assert.equal(run('promotePair({tier:5,color:2}).pattern'),0);
+run("state=fresh();state.singles=[];state.pairs=[{id:'a',tier:2,color:0,pattern:0},{id:'b',tier:2,color:1,pattern:0}];selected.pairs=['a','b'];fuseItems();mergeAll('pairs');");assert.equal(run('state.pairs.length'),2);
+for(let speed=0;speed<=100;speed++)assert.equal(run(`baseInterval({speed:${speed}})`),Math.max(500,10000-speed*100));
+run('state=fresh();state.drawers[0].productionDuration=15000;state.drawers[0].due=Date.now()+7500;migrateRules();');assert.equal(run('state.drawers[0].due-Date.now()'),5000);run('migrateRules()');assert.equal(run('state.drawers[0].due-Date.now()'),5000);
+
+for(const multiplier of [1,1.1,2,2.6,4,5.2]){
+ run(`productionMultiplier=()=>${multiplier};state=fresh();state.coins=1e30;`);let purchases=0;
+ while(run('canUpgradeSpeed(state.drawers[0])')){const before=run('interval(state.drawers[0])');run('upgradeGnome(0,"speed")');assert(Math.abs(before-run('interval(state.drawers[0])')-100)<1e-7);purchases++;assert(purchases<101);}
+ const before=run('state.drawers[0].speed');run('upgradeGnome(0,"speed")');assert.equal(run('state.drawers[0].speed'),before);assert(run('interval(state.drawers[0])')>=500);assert.equal(purchases,Math.floor((10000/multiplier-500+1e-7)/100));
+}
+run('productionMultiplier=()=>2;state=fresh();state.drawers[0].speed=10;state.drawers[0].productionDuration=4500;state.drawers[0].due=Date.now()+2250;state.linearTenSecondProduction=true;migrateRules();');assert.equal(run('state.drawers[0].due-Date.now()'),2000);assert.equal(run('state.drawers[0].speed'),10);run('migrateRules()');assert.equal(run('state.drawers[0].due-Date.now()'),2000);
+run('productionMultiplier=()=>4;state.drawers[0].speed=45');assert(!run('canUpgradeSpeed(state.drawers[0])'));run('productionMultiplier=()=>1');assert(run('canUpgradeSpeed(state.drawers[0])'));
+run('state=fresh()');assert.equal(run('upgradePrice(0,"speed")'),55);run('state.drawers[0].speed=20');assert.equal(run('upgradePrice(0,"speed")'),Math.ceil(55*Math.pow(1.12,20)));
+console.log('PASS: merge rules, exact 100ms actual timer reductions across speed bonuses, duration-based limit, boost expiry, timer migration and pricing.');

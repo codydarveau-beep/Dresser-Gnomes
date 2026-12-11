@@ -1,0 +1,46 @@
+plugins { id 'com.android.application' }
+def signingFile = rootProject.file('signing/testing.properties')
+def signingData = new Properties()
+if (signingFile.exists()) { signingFile.withInputStream { signingData.load(it) } }
+android {
+    namespace 'ca.cody.drawergnomes'
+    compileSdk 36
+    defaultConfig { applicationId 'ca.cody.drawergnomes'; minSdk 26; targetSdk 36; versionCode 27; versionName '0.4.5' }
+    signingConfigs {
+        testing {
+            storeFile rootProject.file('signing/drawer-gnomes-testing.jks')
+            storePassword signingData.getProperty('storePassword')
+            keyAlias 'drawer-gnomes-testing'
+            keyPassword signingData.getProperty('keyPassword')
+        }
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            maxHeapSize = '2g'
+            jvmArgs '--add-exports=java.base/jdk.internal.access=ALL-UNNAMED', '--add-opens=java.base/java.lang=ALL-UNNAMED', '--add-opens=java.base/java.io=ALL-UNNAMED'
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+            ['https.proxyHost','https.proxyPort','javax.net.ssl.trustStore','javax.net.ssl.trustStorePassword'].each { key ->
+                if (System.getProperty(key)) systemProperty key, System.getProperty(key)
+            }
+        }
+    }
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        manifestPlaceholders = [admobAppId: (project.findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713')]
+        buildConfigField 'String', 'ADMOB_INTERSTITIAL_ID', '"' + (project.findProperty('ADMOB_INTERSTITIAL_ID') ?: '') + '"'
+    }
+    buildTypes {
+        debug { buildConfigField "boolean", "SHOP_TEST_MODE", "true"; signingConfig signingConfigs.testing }
+        release { buildConfigField "boolean", "SHOP_TEST_MODE", "false"; minifyEnabled false; signingConfig signingConfigs.testing }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+
+dependencies {
+    implementation "com.android.billingclient:billing:8.3.0"
+    implementation "com.google.android.gms:play-services-ads:25.5.0"
+    implementation "com.google.android.ump:user-messaging-platform:4.0.0"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.17'
+}

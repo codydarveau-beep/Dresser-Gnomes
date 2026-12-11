@@ -1,0 +1,19 @@
+{
+  "version": "0.4.1",
+  "versionCode": 23,
+  "apkSHA256": "f4bd9d7706a9a957e37aea5a2f2c3684e88f2bd1bb0e80975e4e448c5c027e17",
+  "aabSHA256": "c687d2f8b0456023e21ab06ddadfdb86844f19b6b70f5757e90391dfe64f8948",
+  "nativeStartupTests": {
+    "SDKs": [
+      36,
+      37
+    ],
+    "tests": 2,
+    "failures": 0
+  },
+  "validation": "CSS-only layout correction: full script startup, selection/manual merge/combine and Throw All interaction check passed. Android startup/lifecycle checks passed. Packaged assets match working source.",
+  "layout": "Loose artwork 30px in 32px slots (23px/24px on short screens). Five rows, nine columns, 45 loose spaces. Bottom tray 300px/250px; upper drawers and pair tray give up the added height. 20 pair slots retained, finished artwork capped slightly smaller.",
+  "apkAssetsMatchSource": true,
+  "browserVisualTested": false,
+  "physicalDeviceTested": false
+}

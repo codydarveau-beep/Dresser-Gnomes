@@ -1,0 +1,24 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const path=require('path'),assets=path.join(__dirname,'../app/src/main/assets/game');let random=0,now=1000000;const math=Object.create(Math);math.random=()=>random;
+const el={close(){},style:{setProperty(){}},classList:{add(){},remove(){},toggle(){}},setAttribute(){},querySelector(){return el},querySelectorAll(){return []}};
+const c={console,Math:math,Date:class extends Date{static now(){return now}},crypto:require('crypto').webcrypto,localStorage:{getItem:()=>null,setItem(){}},document:{addEventListener(){},getElementById:()=>el,querySelector:()=>el,querySelectorAll:()=>[]},setTimeout(){},clearTimeout(){},WorkshopStore:{ids:{},has:()=>false},receiveWorkshopStore(){},window:null};c.window=c;vm.createContext(c);const run=s=>vm.runInContext(s,c),read=n=>fs.readFileSync(path.join(assets,n),'utf8');
+const game=read('game.js');run(game.split("fabricText(document.querySelector('h1'),true);")[0]);run(game.slice(game.indexOf('function promotePair(')));run('render=()=>{};sound=()=>{};notify=()=>{};validArchived=()=>true;ensureWorld=()=>{state.meta??={};};protectFinalDesign=()=>{};settingsSheet=()=>"";let activeSheet=null;');
+const co=read('commerce.js');run(co.slice(co.indexOf('function mergeAll(kind)'),co.indexOf('let sellSnapshot')));const ex=read('expansion.js');run(ex.slice(0,ex.indexOf('// Build the fixed screen once.')));run('render=()=>{};state=fresh();migrateRules();');
+
+run('const CUSTOMER_NAMES=["Ada"];ensureWorld=()=>{state.meta??={};state.meta.order??=newOrder();state.meta.ordersCompleted??=0;};render=()=>{};validArchived=x=>x&&Number.isInteger(x.stage)&&x.stage===state.stage&&Number.isInteger(x.tier)&&x.tier>=0&&x.tier<=6;installOrderDragging=()=>{};');
+let orders=read('orders.js');orders=orders.slice(0,orders.lastIndexOf('installOrderDragging();'));run(orders);run('render=()=>{};state=fresh();migrateRules();ensureWorld();state.pairs=[];');
+function setup(count=4){run(`state=fresh();ensureWorld();state.meta.order={id:'order-test',stage:0,color:0,palette:0,count:${count},customer:0,packed:[]};state.singles=[];state.pairs=Array.from({length:4},(_,i)=>({id:'pair-'+i,stage:0,tier:0,color:0,pattern:0}));ensureWorld();`);}
+setup();assert.equal(run("packOrderPair('pair-0',0)"),true);assert.equal(run('state.pairs.length'),3);assert.equal(run('orderItems().length'),1);assert.equal(run("packOrderPair('pair-0',1)"),false);assert.equal(run("packOrderPair('pair-1',0)"),false);assert.equal(run("packOrderPair('pair-1',1,'stale-order')"),false);
+run('state=JSON.parse(JSON.stringify(state));ensureWorld()');assert.equal(run('orderItems().length'),1);assert.equal(run("deliverOrder('order-test')"),false);
+run('state.pairs.push({id:"wrong",stage:0,tier:0,color:1,pattern:0},{id:"ultra",stage:0,tier:6,color:0,pattern:0})');assert.equal(run("packOrderPair('wrong',1)"),false);assert.equal(run("packOrderPair('ultra',1)"),false);assert.equal(run('returnOrderPair(0)'),false);run('state.pairs.pop()');assert.equal(run('returnOrderPair(0)'),true);assert.equal(run('orderItems().length'),0);
+setup(2);run("packOrderPair('pair-0',0);packOrderPair('pair-1',1)");const cash=run('state.coins'),reward=run('orderReward(orderItems())');assert.equal(run("deliverOrder('order-test')"),true);assert.equal(run('state.coins'),cash+reward);assert.equal(run('state.pairs.length'),2);assert.equal(run("deliverOrder('order-test')"),false);assert.equal(run('state.meta.ordersCompleted'),1);
+setup();run("packOrderPair('pair-0',0)");assert.equal(run('skipOrder()'),true);assert.equal(run('state.pairs.length'),4);
+setup();run("packOrderPair('pair-0',0);state.pairs.push({id:'extra',stage:0,tier:0,color:1,pattern:0},{id:'extra2',stage:0,tier:0,color:1,pattern:0});openModal=()=>{}");assert.equal(run('skipOrder()'),false);assert.equal(run('orderItems().length'),1);
+setup();run("state.meta.order.packed=[state.pairs[0],null,null,null];ensureWorld()");assert.equal(run('orderItems().length'),0);assert.equal(run('state.pairs.length'),4);
+// New orders specify an exact tier and scale parcel size with chapter progression.
+run('state=fresh();state.stage=0;state.drawers.forEach(d=>d.quality=0);');random=0.99;let early=run('newOrder()');assert.equal(early.tier,0);assert.equal(early.count,2);
+run('state=fresh();state.stage=12;state.meta={};state.drawers.forEach(d=>d.quality=25);');let late=run('newOrder()');assert.equal(late.tier,5);assert.equal(late.count,4);
+run(`state.meta.order={id:'exact-tier',stage:state.stage,tier:5,palette:1,color:3,count:2,customer:0,packed:[]};`);
+assert.equal(run("orderAccepts({id:'right',stage:12,tier:5,color:3})"),true);
+assert.equal(run("orderAccepts({id:'wrong-tier',stage:12,tier:4,color:3})"),false);
+console.log('PASS: packing, wrong items/stale order/duplicate rejection, save reload, returns, full-storage safety, complete-only payment, exact-tier matching, chapter scaling, exact reward and repeat-delivery protection.');
