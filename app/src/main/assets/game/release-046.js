@@ -251,7 +251,7 @@ function install046Styles(){
 /* Orders is a separate full-screen destination, not a panel over the workshop shell. */
 body.destination-open>header,body.destination-open>nav,body.destination-open>main>.hero{display:none!important}
 body.destination-open>main{width:100%;max-width:none;height:100dvh!important;max-height:100dvh;margin:0;padding:max(8px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));overflow:hidden;display:flex;flex-direction:column}
-body.destination-open>main>.page.show{display:flex;flex:1 1 0;height:0;min-height:0;max-height:none;min-width:0;width:100%;max-width:none;margin:0;padding:10px 4px 18px;box-sizing:border-box;flex-direction:column;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+body.destination-open>main>#workshop{display:none!important}\nbody.destination-open>main>.page:not(#workshop):not(.show){display:none!important}\nbody.destination-open>main>.page.show:not(#workshop){display:flex;flex:1 1 0;height:0;min-height:0;max-height:none;min-width:0;width:100%;max-width:none;margin:0;padding:10px 4px 18px;box-sizing:border-box;flex-direction:column;overflow-x:hidden;overflow-y:auto}
 #workshop{position:relative;display:flex;flex-direction:column;gap:5px;min-height:0}
 #workshop>.layout{flex:1;min-height:0;height:auto!important}
 .merge-all-bar{position:absolute;right:10px;bottom:8px;z-index:30;display:flex;align-items:center;justify-content:center;padding:0}
