@@ -27,6 +27,4 @@ const tutorialSource=fs.readFileSync(path.join(root,'tutorial.js'),'utf8');
 assert(tutorialSource.includes("orderPage.insertBefore(card,orderPage.firstChild)"));
 assert(tutorialSource.includes("e.target.closest('.professor-card')"));
 assert(tutorialSource.includes("if(orderCard||host?.querySelector('.professor-card'))position()"));
-const ordersSource=fs.readFileSync(path.join(root,'orders.js'),'utf8');
-assert(ordersSource.includes("const lesson=document.querySelector('.professor-order')"));
-assert(ordersSource.includes("if(lesson)$('orders').insertBefore(lesson,$('orders').firstChild)"));
+assert(tutorialSource.includes("orderPage.style.paddingTop=(card.getBoundingClientRect().height+8)+'px'"));
